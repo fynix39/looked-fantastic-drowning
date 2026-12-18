@@ -14,13 +14,17 @@ ENTRY = (
 
 
 def check(line: str) -> None:
-    """Enforce the competition gate: exactly one line, 1-140 chars."""
-    if not 1 <= len(line) <= 140:
-        raise ValueError(f"entry must be 1-140 characters, got {len(line)}")
-    if "\n" in line or "\r" in line:
-        raise ValueError("entry must be a single line")
+    """Enforce the competition gate: exactly one line, 1-140 chars.
+
+    Checked before anything is written, so a bad edit to ENTRY fails
+    loudly instead of producing an entry the grader would reject.
+    """
     if not line.strip():
         raise ValueError("entry must not be blank")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(line) <= 140:
+        raise ValueError(f"entry must be 1-140 characters, got {len(line)}")
 
 
 def main() -> None:
